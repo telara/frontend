@@ -1,42 +1,91 @@
-# sv
+# Website Yoga
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A responsive, dark-themed yoga studio landing page built with SvelteKit 5, Tailwind CSS, and Svelte animations. Browse classes, view instructor profiles, and explore pricing tiers.
 
-## Creating a project
+## Getting Started
 
-If you're seeing this, you've probably already done this step. Congrats!
+### Prerequisites
 
-```sh
-# create a new project
-npx sv create my-app
+- Node.js 18+ 
+- npm (or yarn/pnpm)
+
+### Installation
 ```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@0.16.1 create --template minimal --types ts --install npm frontend
+cd frontend
+npm install
 ```
+``
 
-## Developing
+The site will be available at `http://localhost:5173`. Hot-module reloading is enabled — changes to components and styles reflect immediately.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+### Building
 
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
+Create a production-optimized static export:
 
 ```sh
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+Output is in `build/`. Preview the production build:
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```sh
+npm run preview
+```
+
+## Project Structure
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for a detailed component tree and system design.
+
+- **`src/routes/`** — Page routes and layouts (currently single homepage)
+- **`src/lib/components/`** — Reusable Svelte components (Hero, Schedule, Pricing, etc.)
+- **`src/lib/data/homepage.ts`** — All site content (no database or CMS)
+- **`src/lib/components/ui/`** — Reusable UI utilities (ScrollReveal, SectionHeader)
+
+## Key Features
+
+- 📱 **Responsive Design** — Mobile-first, works on all screen sizes
+- 🎨 **Dark Theme** — Warm, welcoming dark aesthetic with terracotta accents
+- ✨ **Scroll Animations** — Smooth scroll-reveal effects on sections
+- 🔍 **Schedule Filtering** — Filter classes by day of the week
+- 💳 **Pricing Toggle** — Switch between monthly and annual billing
+- 🧘 **Instructor Profiles** — Meet the team with bios and expertise
+- ⚡ **Fast & Static** — Pre-rendered static site, no server required
+
+## Content
+
+All site content (classes, instructors, pricing, about) is defined in `src/lib/data/homepage.ts`. To update content:
+
+1. Edit the data objects in `homepage.ts`
+2. Changes reflect immediately in dev mode
+3. Data is type-safe via TypeScript interfaces
+
+See [CONTENT.md](CONTENT.md) for the full content schema and current data.
+
+## Code Standards
+
+This project follows strict TypeScript, Svelte component conventions, and accessibility guidelines. See [CODE-STANDARDS.md](CODE-STANDARDS.md) for details.
+
+## UI Design
+
+The site uses a custom dark theme with Tailwind CSS and custom CSS properties. See [UI-CONTEXT.md](UI-CONTEXT.md) for color palette, typography, and component patterns.
+
+## Workflow
+
+Development follows a spec-driven workflow. See [AI-WORKFLOW-RULES.md](AI-WORKFLOW-RULES.md) for scoping, testing, and incremental development practices.
+
+## Progress
+
+See [PROGRESS-TRACKER.md](PROGRESS-TRACKER.md) for current phase, completed features, open questions, and architecture decisions.
+
+## Deployment
+
+The static build is suitable for any static host:
+
+- **Vercel** — `npm run build` → auto-detect SvelteKit
+- **Netlify** — `npm run build` → publish `build/` folder
+- **GitHub Pages** — configure adapter in `svelte.config.js`
+- **S3 + CloudFront** — upload `build/` to bucket
+
+## License
+
+TBD
