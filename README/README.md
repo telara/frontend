@@ -1,6 +1,16 @@
-# Website Yoga
+# Yoga Website 
 
-A responsive, dark-themed yoga studio landing page built with SvelteKit 5, Tailwind CSS, and Svelte animations. Browse classes, view instructor profiles, and explore pricing tiers.
+A responsive, dark-themed yoga studio landing page built with SvelteKit 5, Tailwind CSS, and Svelte animations. Browse classes, view instructor profiles, and explore pricing tiers. Its purpose is to build using AI tools. 
+
+## TODO
+
+Will integrate 
+[ ] auth0
+[ ] Stripe payment
+[ ] FullCalendar for signing up
+[ ] Translation
+
+The website will use Auth0 for login, Stripe for payment, and 
 
 ## Getting Started
 
